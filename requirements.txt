@@ -1,0 +1,9 @@
+flask
+flask-cors
+psycopg2-binary
+bcrypt
+pyjwt
+python-dotenv
+scikit-learn
+joblib
+cryptography

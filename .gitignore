@@ -1,0 +1,44 @@
+# Credenciais — NUNCA versionar
+.env
+*.env
+.env.txt
+notepad.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Modelo de IA (gerado localmente)
+modelo_duracao.joblib
+*.joblib
+
+# Chaves RSA
+private.pem
+public.pem
+*.pem
+
+# Node
+node_modules/
+package-lock.json
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/
+
+# Pytest cache
+.pytest_cache/
+
+# Ficheiros temporários
+*.zip
+*.log
+~$*

@@ -1,0 +1,74 @@
+=====================================================
+  PRODIGI — Sistema de Gestão de Urgências
+  Autora: Evelina Costa | Versão 3.0 | 2026
+=====================================================
+
+PRÉ-REQUISITOS (instalar antes de começar)
+------------------------------------------
+1. Python 3.10+
+   → https://www.python.org/downloads/
+   → IMPORTANTE: marcar "Add Python to PATH" durante a instalação
+
+2. PostgreSQL 14+
+   → https://www.postgresql.org/download/windows/
+   → Durante a instalação, anotar a password do utilizador "postgres"
+   → Manter a porta padrão: 5432
+
+Se a tua instalação do PostgreSQL tiver uma password:
+   → Abre o ficheiro .env e preenche: DB_PASSWORD=a_tua_password
+   → Abre o ficheiro 1_INSTALAR.bat e muda a linha:
+       set PGPASSWORD=
+     para:
+       set PGPASSWORD=a_tua_password
+
+
+COMO INSTALAR (apenas uma vez)
+-------------------------------
+1. Copia a pasta prodigi para o computador (ex: C:\prodigi)
+2. Faz duplo clique em: 1_INSTALAR.bat
+3. Aguarda até ver "Instalação concluída!"
+
+
+COMO ARRANCAR (cada vez que queres usar)
+-----------------------------------------
+1. Faz duplo clique em: 2_ARRANCAR.bat
+2. Aguarda ver "PRODIGI — Servidor a arrancar..."
+3. Abre o ficheiro index.html no browser
+4. Faz login!
+
+
+UTILIZADORES DE TESTE
+---------------------
+  admin      / admin123      → Administrador
+  dr.silva   / medico123     → Médico
+  enf.ana    / enfermeiro123 → Enfermeiro
+  rececao1   / recepcao123   → Rececionista
+
+
+ESTRUTURA DE FICHEIROS
+----------------------
+  app.py               → Servidor backend (Flask)
+  index.html           → Interface web (abrir no browser)
+  .env                 → Configuração da base de dados
+  requirements.txt     → Dependências Python
+  backup_hospitalfdb.sql → Base de dados com dados de teste
+  fix_passwords.py     → Configura as passwords (corre no 1_INSTALAR.bat)
+  1_INSTALAR.bat       → Instalação automática
+  2_ARRANCAR.bat       → Arrancar o servidor
+  Relatorio_Final_PRODIGI.docx → Relatório do projeto
+
+
+RESOLUÇÃO DE PROBLEMAS
+----------------------
+"Não consigo ligar ao servidor":
+  → Confirma que o 2_ARRANCAR.bat está aberto e sem erros
+  → O servidor tem de estar na porta 5000
+
+"Erro na base de dados":
+  → Verifica se o PostgreSQL está a correr (Serviços do Windows)
+  → Verifica a password no ficheiro .env
+
+"Login não funciona":
+  → Corre novamente: python fix_passwords.py
+
+=====================================================

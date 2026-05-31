@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRODIGI — Urgências</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-900: #0D2B1A;
+      --green-800: #1A4A2E;
+      --green-700: #1E6B3C;
+      --green-600: #2E7D32;
+      --green-400: #4CAF50;
+      --green-200: #A5D6A7;
+      --green-100: #C8E6C9;
+      --green-50:  #E8F5E9;
+      --blue-600:  #1565C0;
+      --blue-100:  #BBDEFB;
+      --amber-600: #F57F17;
+      --amber-100: #FFF9C4;
+      --red-600:   #C62828;
+      --red-100:   #FFCDD2;
+      --gray-900:  #1C1C1E;
+      --gray-700:  #3A3A3C;
+      --gray-500:  #636366;
+      --gray-300:  #C7C7CC;
+      --gray-100:  #F2F2F7;
+      --white:     #FFFFFF;
+      --font: 'DM Sans', sans-serif;
+      --mono: 'DM Mono', monospace;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--gray-100); color: var(--gray-900); min-height: 100vh; }
+
+    /* ── LOGIN ─────────────────────────────────────────────── */
+    #page-login {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .login-left {
+      background: var(--green-800);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 60px;
+      position: relative; overflow: hidden;
+    }
+    .login-left::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .login-left::after {
+      content: '';
+      position: absolute; bottom: -60px; left: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+    .login-cross {
+      width: 64px; height: 64px;
+      position: relative; margin-bottom: 32px;
+    }
+    .login-cross::before, .login-cross::after {
+      content: '';
+      position: absolute;
+      background: var(--green-200);
+      border-radius: 4px;
+    }
+    .login-cross::before { width: 24px; height: 64px; left: 20px; top: 0; }
+    .login-cross::after  { width: 64px; height: 24px; left: 0; top: 20px; }
+    .login-brand { font-size: 32px; font-weight: 600; color: var(--white); margin-bottom: 8px; position: relative; z-index: 1; }
+    .login-sub   { font-size: 15px; color: var(--green-200); font-weight: 300; position: relative; z-index: 1; line-height: 1.6; max-width: 320px; }
+    .login-stats {
+      display: flex; gap: 32px; margin-top: 48px;
+      position: relative; z-index: 1;
+    }
+    .stat-item { color: var(--white); }
+    .stat-n { font-size: 28px; font-weight: 600; font-family: var(--mono); color: var(--green-200); }
+    .stat-l { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    .login-right {
+      display: flex; align-items: center; justify-content: center;
+      padding: 60px;
+    }
+    .login-card {
+      width: 100%; max-width: 400px;
+    }
+    .login-card h2 { font-size: 24px; font-weight: 600; margin-bottom: 6px; }
+    .login-card p  { font-size: 14px; color: var(--gray-500); margin-bottom: 32px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; font-weight: 500; color: var(--gray-700); margin-bottom: 6px; }
+    .field input {
+      width: 100%; padding: 12px 14px;
+      border: 1.5px solid var(--gray-300);
+      border-radius: var(--radius-sm);
+      font-family: var(--font); font-size: 14px;
+      transition: border-color .2s;
+      outline: none;
+      background: var(--white);
+    }
+    .field input:focus { border-color: var(--green-600); }
+    .btn-primary {
+      width: 100%; padding: 13px;
+      background: var(--green-700);
+      color: var(--white);
+      border: none; border-radius: var(--radius-sm);
+      font-family: var(--font); font-size: 15px; font-weight: 500;
+      cursor: pointer; transition: background .2s;
+      margin-top: 8px;
+    }
+    .btn-primary:hover { background: var(--green-800); }
+    .login-error {
+      background: var(--red-100); color: var(--red-600);
+      border-radius: var(--radius-sm); padding: 10px 14px;
+      font-size: 13px; margin-top: 12px; display: none;
+    }
+    .login-hint {
+      margin-top: 24px; padding: 14px;
+      background: var(--green-50); border-radius: var(--radius-sm);
+      font-size: 12px; color: var(--gray-500);
+      font-family: var(--mono);
+    }
+    .login-hint b { color: var(--green-700); }
+
+    /* ── APP SHELL ─────────────────────────────────────────── */
+    #page-app { display: none; min-height: 100vh; }
+
+    .topbar {
+      height: 56px;
+      background: var(--green-800);
+      display: flex; align-items: center;
+      padding: 0 24px; gap: 16px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .topbar-logo { font-size: 16px; font-weight: 600; color: var(--white); display: flex; align-items: center; gap: 8px; }
+    .topbar-cross { width: 20px; height: 20px; position: relative; }
+    .topbar-cross::before, .topbar-cross::after { content: ''; position: absolute; background: var(--green-200); border-radius: 2px; }
+    .topbar-cross::before { width: 7px; height: 20px; left: 6.5px; top: 0; }
+    .topbar-cross::after  { width: 20px; height: 7px; left: 0; top: 6.5px; }
+    .topbar-sep { flex: 1; }
+    .topbar-user {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--white); font-size: 14px;
+    }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--green-600);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 600; color: var(--white);
+    }
+    .role-badge {
+      font-size: 11px; padding: 3px 8px;
+      border-radius: 20px; font-weight: 500;
+    }
+    .role-admin      { background: var(--amber-100); color: var(--amber-600); }
+    .role-medico     { background: var(--blue-100);  color: var(--blue-600); }
+    .role-enfermeiro { background: var(--green-100); color: var(--green-700); }
+    .role-rececionista { background: var(--gray-100); color: var(--gray-700); }
+    .btn-logout {
+      background: rgba(255,255,255,0.1); border: none;
+      color: var(--white); padding: 6px 14px;
+      border-radius: var(--radius-sm); font-family: var(--font);
+      font-size: 13px; cursor: pointer;
+    }
+    .btn-logout:hover { background: rgba(255,255,255,0.2); }
+
+    .layout { display: flex; min-height: calc(100vh - 56px); }
+
+    .sidebar {
+      width: 220px; background: var(--white);
+      border-right: 1px solid var(--gray-300);
+      padding: 16px 12px; flex-shrink: 0;
+    }
+    .sidebar-section { font-size: 10px; font-weight: 600; color: var(--gray-500); text-transform: uppercase; letter-spacing: .06em; padding: 12px 8px 6px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px; border-radius: var(--radius-sm);
+      font-size: 14px; color: var(--gray-700);
+      cursor: pointer; transition: all .15s; margin-bottom: 2px;
+    }
+    .nav-item:hover { background: var(--green-50); color: var(--green-700); }
+    .nav-item.active { background: var(--green-50); color: var(--green-700); font-weight: 500; }
+    .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+    .nav-count {
+      margin-left: auto; background: var(--green-600);
+      color: var(--white); font-size: 11px; font-weight: 600;
+      padding: 1px 7px; border-radius: 20px; font-family: var(--mono);
+    }
+
+    .main { flex: 1; padding: 24px; overflow-y: auto; }
+
+    /* ── VIEWS ─────────────────────────────────────────────── */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .page-header { margin-bottom: 24px; }
+    .page-header h1 { font-size: 22px; font-weight: 600; }
+    .page-header p  { font-size: 14px; color: var(--gray-500); margin-top: 4px; }
+
+    /* Stats cards */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 20px; border: 1px solid var(--gray-300);
+    }
+    .stat-card .sc-label { font-size: 12px; color: var(--gray-500); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+    .stat-card .sc-value { font-size: 32px; font-weight: 600; font-family: var(--mono); margin: 6px 0 2px; }
+    .stat-card .sc-sub   { font-size: 12px; color: var(--gray-500); }
+    .sc-verde  .sc-value { color: var(--green-700); }
+    .sc-azul   .sc-value { color: var(--blue-600); }
+    .sc-amber  .sc-value { color: var(--amber-600); }
+    .sc-cinza  .sc-value { color: var(--gray-700); }
+
+    /* Table */
+    .card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--gray-300);
+      overflow: hidden; margin-bottom: 20px;
+    }
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--gray-300);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .card-header h3 { font-size: 15px; font-weight: 600; flex: 1; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      text-align: left; padding: 11px 16px;
+      font-size: 11px; font-weight: 600; color: var(--gray-500);
+      text-transform: uppercase; letter-spacing: .05em;
+      background: var(--gray-100); border-bottom: 1px solid var(--gray-300);
+    }
+    td { padding: 12px 16px; border-bottom: 1px solid var(--gray-100); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--green-50); }
+
+    /* Status badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px; border-radius: 20px;
+      font-size: 12px; font-weight: 500;
+    }
+    .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+    .badge-curso   { background: #E3F2FD; color: #1565C0; } .badge-curso::before   { background: #1565C0; }
+    .badge-alta    { background: #E8F5E9; color: #2E7D32; } .badge-alta::before    { background: #2E7D32; }
+    .badge-intern  { background: #FFF9C4; color: #F57F17; } .badge-intern::before  { background: #F57F17; }
+    .badge-transf  { background: #FCE4EC; color: #C62828; } .badge-transf::before  { background: #C62828; }
+
+    /* Priority badges */
+    .prio { display: inline-block; width: 28px; height: 28px; border-radius: 50%; text-align: center; line-height: 28px; font-size: 12px; font-weight: 600; color: var(--white); }
+    .prio-1 { background: #C62828; }
+    .prio-2 { background: #E65100; }
+    .prio-3 { background: #F57F17; }
+    .prio-4 { background: #2E7D32; }
+    .prio-5 { background: #1565C0; }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 16px; border-radius: var(--radius-sm);
+      font-family: var(--font); font-size: 13px; font-weight: 500;
+      cursor: pointer; border: none; transition: all .15s;
+    }
+    .btn-green { background: var(--green-700); color: var(--white); }
+    .btn-green:hover { background: var(--green-800); }
+    .btn-outline { background: var(--white); color: var(--gray-700); border: 1px solid var(--gray-300); }
+    .btn-outline:hover { background: var(--gray-100); }
+    .btn-sm { padding: 5px 12px; font-size: 12px; }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 13px; font-weight: 500; color: var(--gray-700); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 10px 12px; border: 1.5px solid var(--gray-300);
+      border-radius: var(--radius-sm); font-family: var(--font); font-size: 14px;
+      outline: none; transition: border-color .2s; background: var(--white);
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--green-600); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    /* Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.4); z-index: 200;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: var(--radius);
+      padding: 28px; width: 100%; max-width: 540px;
+      box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto;
+    }
+    .modal h3 { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 24px; right: 24px;
+      padding: 12px 20px; border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 500; color: var(--white);
+      background: var(--green-700); box-shadow: var(--shadow);
+      transform: translateY(80px); opacity: 0;
+      transition: all .3s; z-index: 300;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+    #toast.error { background: var(--red-600); }
+
+    /* Filters */
+    .filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .filters input, .filters select {
+      padding: 8px 12px; border: 1px solid var(--gray-300);
+      border-radius: var(--radius-sm); font-family: var(--font); font-size: 13px;
+      outline: none;
+    }
+    .filters input:focus, .filters select:focus { border-color: var(--green-600); }
+
+    /* Painel triagem */
+    .triagem-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .triagem-card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid var(--gray-300); padding: 16px;
+      border-left: 4px solid var(--gray-300);
+    }
+    .triagem-card.p1 { border-left-color: #C62828; }
+    .triagem-card.p2 { border-left-color: #E65100; }
+    .triagem-card.p3 { border-left-color: #F57F17; }
+    .triagem-card.p4 { border-left-color: #2E7D32; }
+    .triagem-card.p5 { border-left-color: #1565C0; }
+    .tc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .tc-ep { font-size: 11px; color: var(--gray-500); font-family: var(--mono); }
+    .tc-motivo { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .tc-hospital { font-size: 12px; color: var(--gray-500); }
+    .tc-time { font-size: 11px; color: var(--gray-500); margin-top: 8px; font-family: var(--mono); }
+
+    /* Spinner */
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2px solid var(--gray-300);
+      border-top-color: var(--green-600);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Loading state */
+    .loading-row td { text-align: center; padding: 40px; color: var(--gray-500); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      #page-login { grid-template-columns: 1fr; }
+      .login-left { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .sidebar { width: 60px; }
+      .sidebar .nav-item span, .sidebar-section, .nav-count { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- LOGIN                                                       -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="page-login">
+  <div class="login-left">
+    <div class="login-cross"></div>
+    <div class="login-brand">PRODIGI Urgências</div>
+    <div class="login-sub">Sistema Integrado de Apoio à Gestão de Urgências Hospitalares — 2026</div>
+    <div class="login-stats">
+      <div class="stat-item"><div class="stat-n">10</div><div class="stat-l">Hospitais</div></div>
+      <div class="stat-item"><div class="stat-n">14</div><div class="stat-l">Tabelas BD</div></div>
+      <div class="stat-item"><div class="stat-n">v3.0</div><div class="stat-l">Schema</div></div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-card">
+      <h2>Bem-vindo</h2>
+      <p>Introduza as suas credenciais para aceder ao sistema.</p>
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="inp-user" placeholder="ex: dr.silva" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="inp-pass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Entrar no sistema</button>
+      <div class="login-error" id="login-error">Credenciais incorretas. Tente novamente.</div>
+      <div class="login-hint">
+        <b>Utilizadores de teste:</b><br>
+        admin / admin123 &nbsp;|&nbsp; dr.silva / medico123<br>
+        enf.ana / enfermeiro123 &nbsp;|&nbsp; rececao1 / recepcao123
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- APP                                                         -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="page-app">
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      <div class="topbar-cross"></div>
+      PRODIGI Urgências
+    </div>
+    <div class="topbar-sep"></div>
+    <div class="topbar-user">
+      <div class="avatar" id="topbar-avatar">--</div>
+      <span id="topbar-username">--</span>
+      <span class="role-badge" id="topbar-role">--</span>
+      <button class="btn-logout" onclick="doLogout()">Sair</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-section">Principal</div>
+      <div class="nav-item active" onclick="showView('dashboard')">
+        <span class="nav-icon">📊</span><span>Dashboard</span>
+      </div>
+      <div class="nav-item" onclick="showView('episodios')">
+        <span class="nav-icon">🏥</span><span>Episódios</span>
+        <span class="nav-count" id="cnt-em-curso">—</span>
+      </div>
+      <div class="nav-item" onclick="showView('triagem')">
+        <span class="nav-icon">🚨</span><span>Triagem</span>
+      </div>
+      <div class="nav-item" onclick="showView('internamentos')">
+        <span class="nav-icon">🛏️</span><span>Internamentos</span>
+      </div>
+
+      <div class="sidebar-section">Registos</div>
+      <div class="nav-item" onclick="showView('utentes')">
+        <span class="nav-icon">👤</span><span>Utentes</span>
+      </div>
+      <div class="nav-item" onclick="showView('novo-episodio')" id="nav-novo-ep">
+        <span class="nav-icon">➕</span><span>Nova Entrada</span>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+
+      <!-- ── DASHBOARD ─────────────────────────────────────── -->
+      <div class="view active" id="view-dashboard">
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <p>Visão geral da operação em tempo real</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card sc-azul">
+            <div class="sc-label">Em Curso</div>
+            <div class="sc-value" id="dash-em-curso">—</div>
+            <div class="sc-sub">episódios ativos</div>
+          </div>
+          <div class="stat-card sc-amber">
+            <div class="sc-label">Internados</div>
+            <div class="sc-value" id="dash-internados">—</div>
+            <div class="sc-sub">doentes internados</div>
+          </div>
+          <div class="stat-card sc-verde">
+            <div class="sc-label">Alta Hoje</div>
+            <div class="sc-value" id="dash-altas">—</div>
+            <div class="sc-sub">episódios encerrados</div>
+          </div>
+          <div class="stat-card sc-cinza">
+            <div class="sc-label">Total Utentes</div>
+            <div class="sc-value" id="dash-utentes">—</div>
+            <div class="sc-sub">registados</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Episódios Em Curso</h3>
+            <button class="btn btn-green btn-sm" onclick="showView('novo-episodio')">+ Nova Entrada</button>
+          </div>
+          <table id="dash-table">
+            <thead><tr>
+              <th>Episódio</th><th>Utente</th><th>Hospital</th>
+              <th>Entrada</th><th>Motivo</th><th>Estado</th>
+            </tr></thead>
+            <tbody id="dash-tbody">
+              <tr class="loading-row"><td colspan="6"><span class="spinner"></span> A carregar...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── EPISÓDIOS ──────────────────────────────────────── -->
+      <div class="view" id="view-episodios">
+        <div class="page-header">
+          <h1>Episódios de Urgência</h1>
+          <p>Consulta e gestão de todos os episódios</p>
+        </div>
+        <div class="filters">
+          <select id="fil-estado" onchange="loadEpisodios()">
+            <option value="">Todos os estados</option>
+            <option value="Em Curso">Em Curso</option>
+            <option value="Alta">Alta</option>
+            <option value="Internado">Internado</option>
+            <option value="Transferido">Transferido</option>
+          </select>
+          <input type="text" id="fil-hospital" placeholder="Filtrar por hospital..." oninput="loadEpisodios()">
+          <button class="btn btn-outline btn-sm" onclick="loadEpisodios()">↺ Atualizar</button>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr>
+              <th>Cód.</th><th>Utente</th><th>Hospital</th>
+              <th>Entrada</th><th>Motivo</th><th>Estado</th><th>Ações</th>
+            </tr></thead>
+            <tbody id="ep-tbody">
+              <tr class="loading-row"><td colspan="7"><span class="spinner"></span> A carregar...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── TRIAGEM ─────────────────────────────────────────── -->
+      <div class="view" id="view-triagem">
+        <div class="page-header">
+          <h1>Painel de Triagem</h1>
+          <p>Episódios em curso por prioridade Manchester</p>
+        </div>
+        <div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <span style="font-size:13px;color:var(--gray-500);">Prioridade:</span>
+          <span style="font-size:12px;padding:4px 10px;background:#FFCDD2;color:#C62828;border-radius:20px;font-weight:500;">1 — Imediato</span>
+          <span style="font-size:12px;padding:4px 10px;background:#FFE0B2;color:#E65100;border-radius:20px;font-weight:500;">2 — Muito urgente</span>
+          <span style="font-size:12px;padding:4px 10px;background:#FFF9C4;color:#F57F17;border-radius:20px;font-weight:500;">3 — Urgente</span>
+          <span style="font-size:12px;padding:4px 10px;background:#C8E6C9;color:#2E7D32;border-radius:20px;font-weight:500;">4 — Pouco urgente</span>
+          <span style="font-size:12px;padding:4px 10px;background:#BBDEFB;color:#1565C0;border-radius:20px;font-weight:500;">5 — Não urgente</span>
+        </div>
+        <div class="triagem-grid" id="triagem-grid">
+          <div style="color:var(--gray-500);font-size:14px;padding:40px;text-align:center;"><span class="spinner"></span></div>
+        </div>
+      </div>
+
+      <!-- ── INTERNAMENTOS ───────────────────────────────────── -->
+      <div class="view" id="view-internamentos">
+        <div class="page-header">
+          <h1>Internamentos Ativos</h1>
+          <p>Doentes atualmente internados</p>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr>
+              <th>Nº</th><th>Episódio</th><th>Hospital</th>
+              <th>Serviço</th><th>Cama</th><th>Entrada</th><th>Motivo</th>
+            </tr></thead>
+            <tbody id="intern-tbody">
+              <tr class="loading-row"><td colspan="7"><span class="spinner"></span> A carregar...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── UTENTES ─────────────────────────────────────────── -->
+      <div class="view" id="view-utentes">
+        <div class="page-header">
+          <h1>Utentes</h1>
+          <p>Registo de utentes do sistema</p>
+        </div>
+        <div class="filters">
+          <button class="btn btn-green btn-sm" onclick="openModal('modal-utente')">+ Novo Utente</button>
+          <button class="btn btn-outline btn-sm" onclick="loadUtentes()">↺ Atualizar</button>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr>
+              <th>Nº SNS</th><th>Sexo</th><th>Localidade</th><th>Idade</th>
+            </tr></thead>
+            <tbody id="ute-tbody">
+              <tr class="loading-row"><td colspan="4"><span class="spinner"></span> A carregar...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── NOVA ENTRADA ────────────────────────────────────── -->
+      <div class="view" id="view-novo-episodio">
+        <div class="page-header">
+          <h1>Registar Nova Entrada</h1>
+          <p>Registo de chegada de utente à urgência</p>
+        </div>
+        <div class="card" style="padding:24px;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Número de Utente (SNS)</label>
+              <input type="number" id="ne-utente" placeholder="ex: 12345">
+            </div>
+            <div class="form-group">
+              <label>Hospital</label>
+              <select id="ne-hospital">
+                <option value="">Selecionar hospital...</option>
+                <option>Hospital Sao Jose</option>
+                <option>Hospital Santa Maria</option>
+                <option>Hospital Curry Cabral</option>
+                <option>Hospital Pedro Hispano</option>
+                <option>Hospital de Braga</option>
+                <option>Hospital Garcia de Orta</option>
+                <option>Hospital Beatriz Angelo</option>
+                <option>Hospital de Faro</option>
+                <option>Hospital de Coimbra</option>
+                <option>Hospital Sao Joao</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Motivo de Admissão</label>
+              <textarea id="ne-motivo" placeholder="Descreva os sintomas ou motivo de admissão..."></textarea>
+            </div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:10px;">
+            <button class="btn btn-green" onclick="criarEpisodio()">Registar Entrada</button>
+            <button class="btn btn-outline" onclick="showView('dashboard')">Cancelar</button>
+          </div>
+        </div>
+
+        <!-- Triagem rápida após criar episódio -->
+        <div id="triagem-rapida" style="display:none;margin-top:20px;">
+          <div class="card" style="padding:24px;">
+            <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;">Triagem Rápida — Episódio <span id="tr-cod"></span></h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Prioridade Manchester (1=Imediato … 5=Não urgente)</label>
+                <select id="tr-prio">
+                  <option value="1">1 — Imediato (Vermelho)</option>
+                  <option value="2">2 — Muito urgente (Laranja)</option>
+                  <option value="3" selected>3 — Urgente (Amarelo)</option>
+                  <option value="4">4 — Pouco urgente (Verde)</option>
+                  <option value="5">5 — Não urgente (Azul)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nº Funcionário que faz triagem</label>
+                <input type="number" id="tr-func" placeholder="ex: 102" value="102">
+              </div>
+              <div class="form-group full">
+                <label>Sintomas</label>
+                <textarea id="tr-sintomas" placeholder="Sintomas observados..."></textarea>
+              </div>
+              <div class="form-group full">
+                <label>Observações</label>
+                <textarea id="tr-obs" placeholder="Notas clínicas..."></textarea>
+              </div>
+            </div>
+            <button class="btn btn-green" style="margin-top:16px;" onclick="registarTriagem()">Registar Triagem</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- MODAIS                                                      -->
+<!-- ══════════════════════════════════════════════════════════ -->
+
+<!-- Modal Novo Utente -->
+<div class="modal-overlay" id="modal-utente">
+  <div class="modal">
+    <h3>Registar Novo Utente</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Número SNS</label>
+        <input type="number" id="mu-sns" placeholder="Número de utente">
+      </div>
+      <div class="form-group">
+        <label>Sexo</label>
+        <select id="mu-sexo">
+          <option value="H">Masculino (H)</option>
+          <option value="M">Feminino (M)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Localidade</label>
+        <input type="text" id="mu-local" placeholder="ex: Lisboa">
+      </div>
+      <div class="form-group">
+        <label>Idade</label>
+        <input type="number" id="mu-idade" placeholder="ex: 45">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-utente')">Cancelar</button>
+      <button class="btn btn-green" onclick="criarUtente()">Registar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Atualizar Estado Episódio -->
+<div class="modal-overlay" id="modal-estado">
+  <div class="modal">
+    <h3>Atualizar Estado do Episódio <span id="me-cod"></span></h3>
+    <div class="form-group">
+      <label>Novo Estado</label>
+      <select id="me-estado">
+        <option value="Em Curso">Em Curso</option>
+        <option value="Alta">Alta Médica</option>
+        <option value="Internado">Internado</option>
+        <option value="Transferido">Transferido</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-estado')">Cancelar</button>
+      <button class="btn btn-green" onclick="atualizarEstado()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- JAVASCRIPT                                                  -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<script>
+const API = 'http://localhost:5000';
+let token = null;
+let currentUser = null;
+let currentEpCod = null;
+
+// ── UTILS ────────────────────────────────────────────────────
+function toast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'show' + (isError ? ' error' : '');
+  setTimeout(() => t.className = '', 3000);
+}
+
+function fmtDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleDateString('pt-PT') + ' ' + d.toLocaleTimeString('pt-PT', {hour:'2-digit',minute:'2-digit'});
+}
+
+function badgeEstado(estado) {
+  const map = {
+    'Em Curso': 'badge-curso', 'Alta': 'badge-alta',
+    'Internado': 'badge-intern', 'Transferido': 'badge-transf'
+  };
+  return `<span class="badge ${map[estado]||''}">${estado}</span>`;
+}
+
+function prioTag(p) {
+  if (!p) return '—';
+  return `<span class="prio prio-${p}">${p}</span>`;
+}
+
+async function apiFetch(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const res = await fetch(API + path, { ...opts, headers });
+  if (res.status === 401) { doLogout(); return null; }
+  return res.ok ? res.json() : null;
+}
+
+// ── AUTH ─────────────────────────────────────────────────────
+async function doLogin() {
+  const username = document.getElementById('inp-user').value.trim();
+  const password = document.getElementById('inp-pass').value;
+  if (!username || !password) { toast('Preencha username e password', true); return; }
+
+  try {
+    const res = await fetch(API + '/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      document.getElementById('login-error').style.display = 'block';
+      return;
+    }
+    token = data.token;
+    currentUser = { username: data.username, role: data.role };
+    document.getElementById('login-error').style.display = 'none';
+    initApp();
+  } catch (e) {
+    toast('Não foi possível ligar ao servidor. Certifique-se que o backend está a correr.', true);
+  }
+}
+
+// Enter key no login
+document.getElementById('inp-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('inp-user').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+function doLogout() {
+  token = null; currentUser = null;
+  document.getElementById('page-login').style.display = 'grid';
+  document.getElementById('page-app').style.display = 'none';
+  document.getElementById('inp-pass').value = '';
+}
+
+function initApp() {
+  document.getElementById('page-login').style.display = 'none';
+  document.getElementById('page-app').style.display = 'block';
+
+  // Topbar
+  document.getElementById('topbar-username').textContent = currentUser.username;
+  document.getElementById('topbar-avatar').textContent = currentUser.username.slice(0,2).toUpperCase();
+  const rb = document.getElementById('topbar-role');
+  rb.textContent = currentUser.role;
+  rb.className = 'role-badge role-' + currentUser.role;
+
+  // Esconder nova entrada para médicos e enfermeiros
+  if (currentUser.role === 'medico' || currentUser.role === 'enfermeiro') {
+    // mantém visível — médicos podem criar episódios
+  }
+
+  loadDashboard();
+}
+
+// ── VIEWS ────────────────────────────────────────────────────
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+
+  const loaders = {
+    'dashboard':       loadDashboard,
+    'episodios':       loadEpisodios,
+    'triagem':         loadTriagem,
+    'internamentos':   loadInternamentos,
+    'utentes':         loadUtentes,
+    'novo-episodio':   () => { document.getElementById('triagem-rapida').style.display='none'; }
+  };
+  if (loaders[name]) loaders[name]();
+}
+
+// ── DASHBOARD ────────────────────────────────────────────────
+async function loadDashboard() {
+  const [eps, utes, interns] = await Promise.all([
+    apiFetch('/episodios'),
+    apiFetch('/utentes'),
+    apiFetch('/internamentos?ativos=true')
+  ]);
+
+  if (eps) {
+    const emCurso    = eps.filter(e => e.estado === 'Em Curso').length;
+    const altas      = eps.filter(e => e.estado === 'Alta').length;
+    document.getElementById('dash-em-curso').textContent  = emCurso;
+    document.getElementById('dash-altas').textContent     = altas;
+    document.getElementById('cnt-em-curso').textContent   = emCurso;
+
+    const tbody = document.getElementById('dash-tbody');
+    const cursos = eps.filter(e => e.estado === 'Em Curso').slice(0, 15);
+    tbody.innerHTML = cursos.length ? cursos.map(e => `
+      <tr>
+        <td><code style="font-family:var(--mono);font-size:12px;">#${e.codepisodio}</code></td>
+        <td>${e.numeroutente}</td>
+        <td>${e.nomehospital}</td>
+        <td>${fmtDate(e.datahoraentrada)}</td>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${e.motivoadmissao||'—'}</td>
+        <td>${badgeEstado(e.estado)}</td>
+      </tr>`).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--gray-500);padding:30px;">Sem episódios em curso</td></tr>';
+  }
+
+  if (interns) document.getElementById('dash-internados').textContent = interns.length;
+  if (utes)    document.getElementById('dash-utentes').textContent    = utes.length;
+}
+
+// ── EPISÓDIOS ────────────────────────────────────────────────
+async function loadEpisodios() {
+  const estado   = document.getElementById('fil-estado').value;
+  const hospital = document.getElementById('fil-hospital').value;
+  let url = '/episodios?';
+  if (estado)   url += `estado=${encodeURIComponent(estado)}&`;
+  if (hospital) url += `hospital=${encodeURIComponent(hospital)}&`;
+
+  const eps = await apiFetch(url);
+  const tbody = document.getElementById('ep-tbody');
+  if (!eps) { tbody.innerHTML = '<tr class="loading-row"><td colspan="7">Erro ao carregar</td></tr>'; return; }
+
+  const canEdit = ['admin','medico'].includes(currentUser?.role);
+  tbody.innerHTML = eps.length ? eps.map(e => `
+    <tr>
+      <td><code style="font-family:var(--mono);font-size:12px;">#${e.codepisodio}</code></td>
+      <td>${e.numeroutente}</td>
+      <td style="font-size:13px;">${e.nomehospital}</td>
+      <td style="font-size:13px;">${fmtDate(e.datahoraentrada)}</td>
+      <td style="font-size:13px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${e.motivoadmissao||'—'}</td>
+      <td>${badgeEstado(e.estado)}</td>
+      <td>${canEdit && e.estado==='Em Curso' ? `<button class="btn btn-outline btn-sm" onclick="openEstado(${e.codepisodio})">Estado</button>` : '—'}</td>
+    </tr>`).join('') :
+    '<tr><td colspan="7" style="text-align:center;color:var(--gray-500);padding:30px;">Sem episódios encontrados</td></tr>';
+}
+
+// ── TRIAGEM ──────────────────────────────────────────────────
+async function loadTriagem() {
+  const eps = await apiFetch('/episodios?estado=Em Curso');
+  const grid = document.getElementById('triagem-grid');
+  if (!eps || !eps.length) {
+    grid.innerHTML = '<div style="color:var(--gray-500);font-size:14px;padding:40px;text-align:center;grid-column:1/-1;">Sem episódios em curso</div>';
+    return;
+  }
+
+  const cards = eps.map(e => {
+    const agora = new Date();
+    const entrada = new Date(e.datahoraentrada);
+    const mins = Math.round((agora - entrada) / 60000);
+    const horas = Math.floor(mins / 60);
+    const tempo = horas > 0 ? `${horas}h ${mins%60}min` : `${mins}min`;
+
+    return `
+      <div class="triagem-card p3">
+        <div class="tc-top">
+          <div>
+            <div class="tc-ep">Episódio #${e.codepisodio}</div>
+            <div class="tc-motivo">${e.motivoadmissao||'Sem motivo registado'}</div>
+          </div>
+          ${prioTag(null)}
+        </div>
+        <div class="tc-hospital">🏥 ${e.nomehospital}</div>
+        <div class="tc-time">⏱ ${tempo} em espera · Entrada: ${fmtDate(e.datahoraentrada)}</div>
+      </div>`;
+  });
+  grid.innerHTML = cards.join('');
+}
+
+// ── INTERNAMENTOS ────────────────────────────────────────────
+async function loadInternamentos() {
+  const interns = await apiFetch('/internamentos?ativos=true');
+  const tbody = document.getElementById('intern-tbody');
+  if (!interns) return;
+  tbody.innerHTML = interns.length ? interns.map(i => `
+    <tr>
+      <td><code style="font-family:var(--mono);font-size:12px;">${i.codinternamento}</code></td>
+      <td>#${i.codepisodio}</td>
+      <td style="font-size:13px;">${i.nomehospital}</td>
+      <td><strong>${i.nomeservico}</strong></td>
+      <td><code style="font-family:var(--mono);">${i.cama}</code></td>
+      <td style="font-size:13px;">${fmtDate(i.dataentrada)}</td>
+      <td style="font-size:13px;max-width:180px;">${i.motivointernamento||'—'}</td>
+    </tr>`).join('') :
+    '<tr><td colspan="7" style="text-align:center;color:var(--gray-500);padding:30px;">Sem doentes internados</td></tr>';
+}
+
+// ── UTENTES ──────────────────────────────────────────────────
+async function loadUtentes() {
+  const utes = await apiFetch('/utentes');
+  const tbody = document.getElementById('ute-tbody');
+  if (!utes) return;
+  tbody.innerHTML = utes.length ? utes.map(u => `
+    <tr>
+      <td><code style="font-family:var(--mono);">${u.numeroutente}</code></td>
+      <td>${u.sexo === 'H' ? 'Masculino' : 'Feminino'}</td>
+      <td>${u.localidade||'—'}</td>
+      <td>${u.idadeatual||'—'}</td>
+    </tr>`).join('') :
+    '<tr><td colspan="4" style="text-align:center;color:var(--gray-500);padding:30px;">Sem utentes</td></tr>';
+}
+
+// ── CRIAR EPISÓDIO ───────────────────────────────────────────
+async function criarEpisodio() {
+  const utente  = parseInt(document.getElementById('ne-utente').value);
+  const hospital= document.getElementById('ne-hospital').value;
+  const motivo  = document.getElementById('ne-motivo').value;
+
+  if (!utente || !hospital) { toast('Preencha o número de utente e o hospital', true); return; }
+
+  const res = await apiFetch('/episodios', {
+    method: 'POST',
+    body: JSON.stringify({ numero_utente: utente, nome_hospital: hospital, motivo_admissao: motivo })
+  });
+
+  if (res) {
+    toast(`Episódio #${res.cod_episodio} criado com sucesso!`);
+    currentEpCod = res.cod_episodio;
+    document.getElementById('tr-cod').textContent = '#' + res.cod_episodio;
+    document.getElementById('triagem-rapida').style.display = 'block';
+    document.getElementById('ne-utente').value = '';
+    document.getElementById('ne-motivo').value = '';
+  } else {
+    toast('Erro ao criar episódio. Verifique o número de utente.', true);
+  }
+}
+
+// ── REGISTAR TRIAGEM ─────────────────────────────────────────
+async function registarTriagem() {
+  if (!currentEpCod) return;
+  const prio  = parseInt(document.getElementById('tr-prio').value);
+  const func  = parseInt(document.getElementById('tr-func').value);
+  const sint  = document.getElementById('tr-sintomas').value;
+  const obs   = document.getElementById('tr-obs').value;
+
+  const hospital = document.getElementById('ne-hospital').value || 'Hospital Sao Jose';
+
+  const res = await apiFetch(`/episodios/${currentEpCod}/atos`, {
+    method: 'POST',
+    body: JSON.stringify({
+      nome_tipo: 'Triagem',
+      nome_hospital: hospital,
+      num_func_prescreve: func,
+      prioridade: prio,
+      sintomas: sint,
+      observacoes: obs
+    })
+  });
+
+  if (res) {
+    toast('Triagem registada com sucesso!');
+    document.getElementById('triagem-rapida').style.display = 'none';
+    showView('triagem');
+  } else {
+    toast('Erro ao registar triagem.', true);
+  }
+}
+
+// ── CRIAR UTENTE ─────────────────────────────────────────────
+async function criarUtente() {
+  const sns   = parseInt(document.getElementById('mu-sns').value);
+  const sexo  = document.getElementById('mu-sexo').value;
+  const local = document.getElementById('mu-local').value;
+  const idade = parseInt(document.getElementById('mu-idade').value);
+  if (!sns) { toast('Nº SNS é obrigatório', true); return; }
+
+  const res = await apiFetch('/utentes', {
+    method: 'POST',
+    body: JSON.stringify({ numero_utente: sns, sexo, localidade: local, idade_atual: idade })
+  });
+  if (res) { toast('Utente registado!'); closeModal('modal-utente'); loadUtentes(); }
+  else toast('Erro. O utente já pode existir.', true);
+}
+
+// ── ATUALIZAR ESTADO ─────────────────────────────────────────
+let epToUpdate = null;
+function openEstado(cod) {
+  epToUpdate = cod;
+  document.getElementById('me-cod').textContent = '#' + cod;
+  openModal('modal-estado');
+}
+async function atualizarEstado() {
+  if (!epToUpdate) return;
+  const estado = document.getElementById('me-estado').value;
+  const res = await apiFetch(`/episodios/${epToUpdate}/estado`, {
+    method: 'PUT',
+    body: JSON.stringify({ estado })
+  });
+  if (res) { toast(`Estado atualizado para: ${estado}`); closeModal('modal-estado'); loadEpisodios(); }
+  else toast('Erro ao atualizar estado.', true);
+}
+
+// ── MODAIS ───────────────────────────────────────────────────
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m =>
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); })
+);
+</script>
+</body>
+</html>
